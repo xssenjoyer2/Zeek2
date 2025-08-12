@@ -73,7 +73,10 @@ ML alert çıkışı verirse rule based kısmı devreye girsin mi , saldırı t�
 Bu klasör, sistemin hem eğitim sürecinde hem de gerçek zamanlı çalışmasında kullanılan ham verileri, işlenmiş özellikleri ve tespit çıktıları barındırır. Örneğin all_attacks*_ yapıları farklı saldırı türlerinden toplanmış tüm etiketli verilerin tek bir dosyada birleştirilmiş halidir. Bu veriler kullanılarak IsolationForest modeli ile ML yapısının ilk eğitimleri ve analizleri yapıldı.
 
 **stream_scored.csv** > batch modda işlenen ağ trafiğinin ML+Rule_based kararlarını içerir.Her kayıt, karar (block, alert, allow) ile birlikte ek metrikler (anomali skoru, tahmin edilen saldırı tipi, güven oranı, kullanılan eşik değeri, tetiklenen kurallar vb.) ve kararın hangi bileşen tarafından verildiği (ml, rule_fallback, whitelist) bilgilerini barındırır.
----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- **RULES**
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- 
+
+**RULES**
 
 "brute_json. , "ddos.json" , "dns.json" , "icmp_flood.json" , "scan.json" dosyalarının her biri sistemin kural tabanlı saldırı tespit motoru (rules_engine.py) tarafından kullanılan istatistiksel eşik değerleri ve analiz parametrelerini barındırır. Eşik değerlerini değiştirerek ML Modelinin tespit edemediği saldırıların tespiti gerçekleştirilir. 
 
