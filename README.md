@@ -19,12 +19,14 @@ Ağ içerisindeki paketler "Zeek" ile arka planda dinlenir ve öncelikle "ML" ya
 ml_score → Anomali skoru    | router_type → Tahmin edilen saldırı tipi  |  router_conf → Tahmin güven seviyesi  |  threshold_used → Kullanılan eşik değeri  |  is_attack → Saldırı benzeri trafik 
 
 ML kararları, Rule-Based tespitlerle birleştirilerek sistemin genel doğruluğu artırılır.
+
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 **rules_engine.py** > Sistemdeki ML modelinin yanında çalışan kural tabanlı tespit motorudur. Zeek loglarını istatistiksel kurallarla analiz ederek anomali tespiti yapar.
 
 DDoS | Port Scan | BruteForce | DnsFlood | Icmp Flood
 
 Tespit edilen saldırılar rule_hits alanında işaretlenir ve ML pipeline’ına gönderilir.Böylece hem gerçek zamanlı müdahale (block) hem de sürekli öğrenme sağlanır.
+
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 **stream_scorer_v2.py** > Sistemin karar verme katmanını yöneten merkezi modüldür. Zeek loglarından çıkarılmış özellikleri hem ML hem de Rule-Based motorlardan geçirir ve politika kurallarına göre nihai block / alert / allow kararını verir.
 
@@ -45,8 +47,11 @@ Karar gerekçesi (why)
 Karar kaynağı (decision_source)
 
 Tespit edilen zararlı IP’ler blocklist.txt dosyasına kaydedilir.
-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
 **actions.py** (Geliştirme Aşamasında) > stream_scorer_v2.py tarafından üretilen stream_scored.csv dosyasını okuyarak saldırı olarak işaretlenen IP adreslerini nftables üzerinden geçici olarak engeller. Böylece tespit edilen tehditlere otomatik yanıt verilir.
+
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 **ml_healthcheck.py** > Makine öğrenmesi + kural tabanlı saldırı tespit pipeline’ının uçtan uca sağlık kontrolünü yapan modüldür. Verilen veri setini skorlar. Recall oranlarını hedeflerle karşılaştırır eşik değer kalibrasyonunu kontrol eder.
 
@@ -61,6 +66,7 @@ ML alert çıkışı verirse rule based kısmı devreye girsin mi , saldırı t�
 **thresholds_adaptive_iforest.json** >  Isolation Forest modeli için adaptif olarak güncellenen eşik değerlerini saklar. ML skorları, bu adaptif eşiklere göre değerlendirilir.
 
 **thresholds_adaptive.json** >Sistem çalıştıkça güncellenen adaptif eşik değerlerini saklar. Model gerçek ağ trafiğinde çalıştıkça bu değerler, performans geri bildirimine göre ayarlanır.
+
 ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- 
 **DATA** 
 
