@@ -1,0 +1,71 @@
+{
+  "profile": "B",
+  "version": "1.0.0",
+  "short_window_seconds": 10,
+  "long_window_seconds": 300,
+  "victim_unique_src_threshold_short": 40,
+  "victim_unique_src_threshold_long": 600,
+  "victim_rows_threshold_short": 500,
+  "victim_rows_threshold_long": 1500,
+  "victim_pairs_threshold_short": 200,
+  "victim_pairs_threshold_long": 600,
+  "min_unique_src_for_rows_short": 10,
+  "min_unique_src_for_rows_long": 25,
+  "s0_ratio_threshold": 0.35,
+  "syn_noack_mean_threshold": 0.3,
+  "udp_amplification_ports": [
+    53,
+    123,
+    1900,
+    161,
+    389,
+    11211,
+    111,
+    69,
+    137,
+    17,
+    19,
+    3702,
+    520,
+    5353
+  ],
+  "udp_amplification_multiplier": 0.6,
+  "tcp_focus_ports": [
+    21,
+    80,
+    443,
+    8080,
+    8443,
+    81,
+    8000,
+    8081
+  ],
+  "udp_focus_ports": [
+    53,
+    123,
+    1900,
+    161,
+    389,
+    11211,
+    111,
+    69,
+    137,
+    17,
+    19,
+    3702,
+    520,
+    5353
+  ],
+  "exclude_ports": [
+    22,
+    3389
+  ],
+  "proto_scope": [
+    "tcp",
+    "udp"
+  ],
+  "require_victim_focus": true,
+  "udp_bytes_ratio_threshold": 0,
+  "udp_min_rows_for_ratio": 1,
+  "enable_udp_bytes_ratio": false
+}

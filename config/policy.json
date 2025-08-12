@@ -1,0 +1,22 @@
+{
+  "whitelist_src": [
+    "192.168.1.37",
+    "192.168.50.1"
+  ],
+  "whitelist_dst": [],
+  "block_min_conf": {
+    "ddos": 0.7,
+    "brute": 0.7,
+    "scan": 0.8,
+    "dns_flood": 0.8
+  },
+  "borderline_eps": 0.02,
+  "borderline_eps_per_type": {
+    "ddos": 0.015,
+    "brute": 0.015,
+    "scan": 0.03,
+    "dns_flood": 0.03
+  },
+  "fallback_on_alert": true,
+  "whitelist_override_final": true
+}

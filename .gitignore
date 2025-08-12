@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+*.pyo
+.vscode/
+.idea/
+data/*.csv
+data/*.json
+!data/train.csv
+!data/train_feats_v2.csv
+!data/test_feats_v2.csv
+!data/stream_scored.csv
+!data/stream_scored.json
+models/*.joblib
+logs/*
+!data/all_attacks_merged.csv
+!data/all_attacks_weighted_boost.csv

@@ -1,0 +1,67 @@
+{
+  "short_window_seconds": 60,
+  "slow_window_seconds": 900,
+  "per_src_attempt_threshold": 60,
+  "per_srcdst_attempt_threshold": 20,
+  "per_srcdstport_attempt_threshold": 10,
+  "per_dst_multi_src_threshold": 30,
+  "multi_port_threshold": 3,
+  "multi_service_threshold": 2,
+  "fail_ratio_threshold": 0.6,
+  "syn_noack_mean_threshold": 0.35,
+  "slow_attempt_threshold": 60,
+  "success_break_threshold": 3,
+  "ports_focus": [
+    21,
+    22,
+    23,
+    25,
+    110,
+    143,
+    389,
+    445,
+    3389,
+    5900,
+    6379,
+    1521,
+    3306,
+    5432,
+    27017,
+    8080,
+    8443
+  ],
+  "services_focus": [
+    "ssh",
+    "ftp",
+    "telnet",
+    "smtp",
+    "imap",
+    "pop3",
+    "ldap",
+    "rdp",
+    "smb",
+    "vnc"
+  ],
+  "exclude_ports": [
+    53,
+    123,
+    1900
+  ],
+  "fail_states": [
+    "S0",
+    "RSTO",
+    "RSTR",
+    "REJ"
+  ],
+  "success_states": [
+    "SF",
+    "S1",
+    "ESTAB"
+  ],
+  "require_focus_for_trigger": true,
+  "off_focus_multipliers": {
+    "attempts": 3,
+    "fail_ratio": 1.5
+  },
+  "src_unique_dst_cap_short": 12
+}
